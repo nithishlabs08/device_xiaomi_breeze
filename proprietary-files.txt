@@ -1386,7 +1386,6 @@ vendor/bin/ims_rtp_daemon
 vendor/bin/imsdaemon
 vendor/bin/ks
 vendor/bin/netmgrd
-vendor/bin/pd-mapper
 vendor/bin/port-bridge
 vendor/bin/qti
 vendor/bin/rmt_storage
