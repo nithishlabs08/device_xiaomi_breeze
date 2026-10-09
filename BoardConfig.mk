@@ -84,7 +84,8 @@ BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_CMDLINE := \
     disable_dma32=on \
     log_buf_len=1M \
-    printk.devkmsg=on
+    printk.devkmsg=on \
+    scsi_mod.scan=sync
 
 BOARD_BOOTCONFIG := \
     androidboot.hardware=qcom \
