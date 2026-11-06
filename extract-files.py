@@ -154,6 +154,11 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
     'vendor/lib64/libwfdmmsrc_proprietary.so': blob_fixup()
         .replace_needed('android.media.audio.common.types-V2-ndk.so', 'android.media.audio.common.types-V3-ndk.so'),
+    'vendor/etc/vintf/manifest/c2_manifest_vendor.xml': blob_fixup()
+        .regex_replace('.+dolby.+\n', '')
+        .regex_replace('format="hidl"', 'format="aidl"')
+        .regex_replace('.+<(transport|version)>.+\n', '')
+        .regex_replace('.+<instance>software</instance>\n', ''),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
