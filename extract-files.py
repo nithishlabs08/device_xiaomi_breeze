@@ -144,6 +144,8 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('format="hidl"', 'format="aidl"')
         .regex_replace('.+<(transport|version)>.+\n', '')
         .regex_replace('.+<instance>software</instance>\n', ''),
+    'vendor/lib64/hw/camera.qcom.so': blob_fixup()
+        .add_needed('libcamximageformatutils_shim.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
