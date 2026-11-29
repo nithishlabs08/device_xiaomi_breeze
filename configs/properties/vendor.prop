@@ -51,8 +51,11 @@ persist.vendor.qcom.bluetooth.aptxadaptiver2_1_support=false
 vendor.hw.fm.init=0
 
 # Camera
-camera.disable_zsl_mode=1
+camera.disable_zsl_mode=0
 ro.camera.enableCamera1MaxZsl=1
+persist.sys.miui.camera.boost.killAdj_threshold=500:251:200:50
+persist.sys.miui.camera.protect_prev_ext=true
+persist.sys.lmk.camera_minfree_levels=18432:0,23040:100,27648:200,64512:300,115712:800,216370:900
 
 # Dex2oat
 dalvik.vm.dex2oat64.enabled=true
@@ -68,15 +71,15 @@ vendor.display.disable_scaler=0
 vendor.display.disable_sdr_dimming=1
 vendor.display.disable_sdr_histogram=1
 vendor.display.disable_stc_dimming=1
-vendor.display.enable_async_powermode=0
+vendor.display.enable_async_powermode=1
 vendor.display.enable_async_vds_creation=1
 vendor.display.enable_dpps_dynamic_fps=1
 vendor.display.enable_early_wakeup=1
 vendor.display.enable_hdr10_gpu_target=1
-vendor.display.enable_optimize_refresh=0
+vendor.display.enable_optimize_refresh=1
 vendor.display.enable_rc_support=1
 vendor.display.enable_rounded_corner=1
-vendor.display.idle_time=0
+vendor.display.idle_time=500
 vendor.display.use_smooth_motion=1
 vendor.display.vds_allow_hwc=true
 

@@ -14,6 +14,9 @@
 # Fingerprint
 /dev/goodix_fp u:object_r:vendor_fingerprint_device:s0
 /dev/silead_fp u:object_r:vendor_fingerprint_device:s0
+
+# IR
+/dev/ir_spi                                                       u:object_r:lirc_device:s0
 /data/vendor/fpc(/.*)? u:object_r:vendor_fingerprint_data_file:s0
 /data/vendor/goodix(/.*)? u:object_r:vendor_fingerprint_data_file:s0
 /data/vendor/fpdump(/.*)?			u:object_r:vendor_fingerprint_data_file:s0
@@ -46,3 +49,13 @@
 
 # Vibrator
 /(vendor|system/vendor)/bin/hw/vendor\.qti\.hardware\.vibrator\.service\.xiaomi u:object_r:hal_vibrator_default_exec:s0
+
+# Camera same-process HAL libraries
+/(vendor|system/vendor)/lib(64)?/libmialgo.*\.so      u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libcom\.xiaomi\..*\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/com\.xiaomi\.plugin\..*\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libmorpho.*\.so      u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libTrueSight.*\.so   u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libmpbase.*\.so      u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libanc.*\.so         u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libcamera_nn_stub\.so u:object_r:same_process_hal_file:s0
