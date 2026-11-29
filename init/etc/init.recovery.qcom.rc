@@ -25,9 +25,20 @@
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
 
+on early-init
+    mkdir /lib/firmware 0755 root root
+    symlink /vendor/firmware/novatek_ts_fw.bin /lib/firmware/novatek_ts_fw.bin
+    symlink /vendor/firmware/novatek_ts_mp.bin /lib/firmware/novatek_ts_mp.bin
+    symlink /vendor/firmware/focaltech_ts_fw_huaxing.bin /lib/firmware/focaltech_ts_fw_huaxing.bin
+    symlink /vendor/firmware/focaltech_mp_fw_huaxin.ini /lib/firmware/focaltech_mp_fw_huaxin.ini
+
 on init
     write /sys/class/backlight/panel0-backlight/brightness 200
     setprop sys.usb.configfs 1
+    # Allow display to fully initialize before touch input is processed
+    # Prevents wrong layout / too-fast scrolling on first touch event
+    setprop ro.recovery.ui.touch_low_threshold 20
+    setprop ro.recovery.ui.touch_high_threshold 60
 
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}
@@ -38,3 +49,4 @@ on property:ro.boot.usbcontroller=*
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+    symlink /dev/block/platform/soc/${ro.boot.bootdevice}/by-name /dev/block/by-name

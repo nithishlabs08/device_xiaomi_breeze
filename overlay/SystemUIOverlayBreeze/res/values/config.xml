@@ -6,4 +6,8 @@
 <resources>
     <!-- Doze: does this device support STATE_DOZE?  -->
     <bool name="doze_display_state_supported">true</bool>
+
+    <!-- Package name of a built-in camera app to use to restrict implicit intent resolution
+         when the double-press power gesture and lockscreen camera shortcut is used. -->
+    <string translatable="false" name="config_cameraGesturePackage">org.lineageos.aperture</string>
 </resources>
