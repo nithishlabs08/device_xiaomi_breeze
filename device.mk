@@ -214,6 +214,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     init.breeze.rc \
     init.qcom.rc \
+    init.qti.kernel.rc \
     init.recovery.qcom.rc \
     init.target.rc \
     ueventd.qcom.rc
