@@ -36,7 +36,7 @@ PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 # A/B
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
-    POSTINSTALL_PATH_system=system/bin/otapreopt_script \
+    POSTINSTALL_PATH_system=system/bin/backuptool_postinstall.sh \
     FILESYSTEM_TYPE_system=ext4 \
     POSTINSTALL_OPTIONAL_system=true
 
@@ -129,6 +129,12 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.camera.front.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.front.xml \
     frameworks/native/data/etc/android.hardware.camera.full.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.full.xml \
     frameworks/native/data/etc/android.hardware.camera.raw.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.raw.xml
+
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.camera.aux.packagelist=com.android.camera,org.lineageos.aperture \
+    persist.vendor.camera.privapp.list=com.android.camera \
+    persist.vendor.camera.mivi.version=1 \
+    vendor.camera.support.mivi=false
 
 # Display
 PRODUCT_PACKAGES += \
@@ -240,6 +246,27 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/usr/keylayout/uinput-fpc.kl:$(TARGET_COPY_OUT_SYSTEM)/usr/keylayout/uinput-fpc.kl \
     $(LOCAL_PATH)/configs/usr/keylayout/uinput-goodix.kl:$(TARGET_COPY_OUT_SYSTEM)/usr/keylayout/uinput-goodix.kl
 
+# Recovery Touch Firmware & Init
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/init/etc/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc \
+    $(LOCAL_PATH)/init/etc/init.recovery.qcom.rc:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/init.recovery.qcom.rc \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/novatek_ts_fw.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/novatek_ts_fw.bin \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/novatek_ts_mp.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/novatek_ts_mp.bin \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/novatek_ts_fw.bin:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/firmware/novatek_ts_fw.bin \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/novatek_ts_mp.bin:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/firmware/novatek_ts_mp.bin \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/novatek_ts_fw.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/novatek_ts_fw.bin \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/novatek_ts_mp.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/novatek_ts_mp.bin \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/focaltech_ts_fw_huaxing.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/focaltech_ts_fw_huaxing.bin \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/focaltech_mp_fw_huaxin.ini:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/focaltech_mp_fw_huaxin.ini \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/focaltech_ts_fw_huaxing.bin:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/firmware/focaltech_ts_fw_huaxing.bin \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/focaltech_mp_fw_huaxin.ini:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/firmware/focaltech_mp_fw_huaxin.ini \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/focaltech_ts_fw_huaxing.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/focaltech_ts_fw_huaxing.bin \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/focaltech_mp_fw_huaxin.ini:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/focaltech_mp_fw_huaxin.ini \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/novatek_ts_fw.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/novatek_ts_fw.bin \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/novatek_ts_mp.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/novatek_ts_mp.bin \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/focaltech_ts_fw_huaxing.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/focaltech_ts_fw_huaxing.bin \
+    vendor/xiaomi/breeze/proprietary/vendor/firmware/focaltech_mp_fw_huaxin.ini:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/focaltech_mp_fw_huaxin.ini
+
 # IPACM
 PRODUCT_PACKAGES += \
     ipacm \
@@ -313,9 +340,10 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.se.omapi.ese.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.se.omapi.ese.xml \
     frameworks/native/data/etc/android.hardware.se.omapi.uicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.se.omapi.uicc.xml
 
-# Sensors
+# Sensors & XiaomiParts (Touch Proximity Service)
 PRODUCT_PACKAGES += \
-    android.hardware.sensors-service.xiaomi-multihal
+    android.hardware.sensors-service.xiaomi-multihal \
+    XiaomiParts
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/sku_ravelin/android.hardware.sensor.accelerometer.xml \
@@ -329,6 +357,9 @@ PRODUCT_COPY_FILES += \
 # SHIPPING API
 PRODUCT_SHIPPING_API_LEVEL := 34
 
+# VINTF
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
@@ -337,7 +368,12 @@ PRODUCT_SOONG_NAMESPACES += \
 # System properties
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/properties/sku/build_breeze_in_pa.prop:$(TARGET_COPY_OUT_ODM)/etc/build_breeze_in_pa.prop \
-    $(LOCAL_PATH)/configs/properties/sku/build_breeze_p_in_pa.prop:$(TARGET_COPY_OUT_ODM)/etc/build_breeze_p_in_pa.prop
+    $(LOCAL_PATH)/configs/properties/sku/build_breeze_in_pa.prop:$(TARGET_COPY_OUT_ODM)/etc/build_breeze_in.prop \
+    $(LOCAL_PATH)/configs/properties/sku/build_breeze_in_pa.prop:$(TARGET_COPY_OUT_ODM)/etc/build_breeze_cn_pa.prop \
+    $(LOCAL_PATH)/configs/properties/sku/build_breeze_in_pa.prop:$(TARGET_COPY_OUT_ODM)/etc/build_breeze_cn.prop \
+    $(LOCAL_PATH)/configs/properties/sku/build_breeze_in_pa.prop:$(TARGET_COPY_OUT_ODM)/etc/build_breeze.prop \
+    $(LOCAL_PATH)/configs/properties/sku/build_breeze_p_in_pa.prop:$(TARGET_COPY_OUT_ODM)/etc/build_breeze_p_in_pa.prop \
+    $(LOCAL_PATH)/configs/properties/sku/build_breeze_p_in_pa.prop:$(TARGET_COPY_OUT_ODM)/etc/build_breeze_p_in.prop
 
 # Telephony
 PRODUCT_PACKAGES += \
@@ -442,3 +478,18 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.direct.xml \
     frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.passpoint.xml \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml
+
+# Performance & Responsiveness Optimizations
+PRODUCT_PRODUCT_PROPERTIES += \
+    dalvik.vm.dex2oat-filter=speed-profile \
+    dalvik.vm.image-dex2oat-filter=speed \
+    pm.dexopt.boot-after-ota=speed-profile \
+    pm.dexopt.install=speed-profile \
+    pm.dexopt.bg-dexopt=speed-profile \
+    ro.surface_flinger.max_frame_buffer_acquired_buffers=3 \
+    debug.sf.latch_unsignaled=1 \
+    ro.vendor.qti.sys.fw.bg_apps_limit=48 \
+    ro.vendor.qti.sys.fw.bservice_enable=true \
+    ro.vendor.qti.sys.fw.bservice_limit=12 \
+    ro.vendor.qti.sys.fw.bservice_age=5000 \
+    persist.sys.performance=1
