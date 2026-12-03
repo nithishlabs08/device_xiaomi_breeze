@@ -40,7 +40,6 @@ PRODUCT_PACKAGES += \
 endif
 
 PRODUCT_PACKAGES += \
-    UpdaterOverlayBreeze \
     AppLocker
 
 # Inherit common Infinity-X configurations
