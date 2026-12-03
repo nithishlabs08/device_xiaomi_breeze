@@ -110,19 +110,6 @@ PRODUCT_PACKAGES := $(filter-out \
     SoundPickerPrebuilt_33000242 \
     FrameworkPixelSounds \
     SettingsPixelSounds \
-    WallpaperPickerGoogleRelease \
-    PixelThemesStub2025 \
-    WallpaperAIPrebuilt_10000372 \
-    WallpaperEmojiPrebuilt-foldable-wallpaper \
-    WallpaperEffect \
-    MagicPortraitWallpapers \
-    PixelWallpapers2025 \
-    PixelLiveWallpaperPrebuilt-26000013 \
-    FrameworkOverlayThemePicker \
-    SettingsOverlayThemePicker \
-    SystemUIOverlayThemePicker \
-    PixelWallpaperOverlay \
-    MagicPortraitSymLink \
     GoogleSettingsOverlay,$(PRODUCT_PACKAGES))
 
 PRODUCT_COPY_FILES := $(filter-out \
