@@ -72,6 +72,9 @@ BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PATH)/dtbs/dtbo.img
 # Filesystem
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/configs/config.fs
 
+# Init
+$(call soong_config_set,libinit,vendor_init_lib,//$(DEVICE_PATH)/init:libinit_breeze)
+
 # FM
 BOARD_HAVE_QCOM_FM := true
 

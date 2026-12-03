@@ -74,3 +74,14 @@ sh_binary {
     src: "bin/init.qcom.sh",
     vendor: true,
 }
+
+cc_library_static {
+    name: "libinit_breeze",
+    recovery_available: true,
+    srcs: [
+        "init_breeze.cpp",
+    ],
+    static_libs: [
+        "libbase",
+    ],
+}
