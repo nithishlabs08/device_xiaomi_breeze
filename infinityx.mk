@@ -12,17 +12,21 @@ BUILD_USERNAME := Wanderer
 INFINITY_BUILD_TYPE := RELEASE
 LINEAGE_BUILDTYPE := RELEASE
 
-# Screen resolution
+# Screen resolution & fingerprint type
 TARGET_SCREEN_WIDTH := 1080
 TARGET_SCREEN_HEIGHT := 2460
 TARGET_BOOT_ANIMATION_RES := 1080
+TARGET_HAS_UDFPS := false
 
-# GApps build flag (can be overridden by environment)
+# GApps variant flags:
+#   1. Full GApps (default):  WITH_GAPPS=true,  INFINITY_MINIMAL_GAPPS=false
+#   2. Core/Minimal GApps:    WITH_GAPPS=true,  INFINITY_MINIMAL_GAPPS=true
+#   3. Vanilla (no GApps):    WITH_GAPPS=false
 WITH_GAPPS ?= true
 INFINITY_MINIMAL_GAPPS ?= false
 
-ifeq ($(INFINITY_MINIMAL_GAPPS),true)
-# Minimal / Core GApps profile: bundle AOSP/Lineage replacements for stripped Google apps
+# Include AOSP/Lineage replacements on Vanilla and Minimal-GApps builds
+ifneq ($(filter false,$(WITH_GAPPS))$(filter true,$(INFINITY_MINIMAL_GAPPS)),)
 PRODUCT_PACKAGES += \
     DeskClock \
     ExactCalculator \
@@ -72,7 +76,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.qs_bt_show_dialog=0 \
     persist.sys.qs_data_show_dialog=0
 
-ifeq ($(INFINITY_MINIMAL_GAPPS),true)
+ifeq ($(WITH_GAPPS)-$(INFINITY_MINIMAL_GAPPS),true-true)
 # Strip heavy Google/Pixel GApps bloat while keeping core GMS (Play Services / Play Store / SetupWizard)
 PRODUCT_PACKAGES := $(filter-out \
     Dialer \
