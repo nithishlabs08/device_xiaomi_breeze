@@ -77,29 +77,56 @@ PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.qs_data_show_dialog=0
 
 ifeq ($(WITH_GAPPS)-$(INFINITY_MINIMAL_GAPPS),true-true)
-# Strip heavy Google/Pixel GApps bloat while keeping core GMS (Play Services / Play Store / SetupWizard)
+# Keep Core GMS + Communication (Phone/Messages/Contacts) + Google Photos + Velvet + AOSP fallbacks
+PRODUCT_PACKAGES += \
+    GoogleDialer \
+    com.google.android.dialer.support \
+    PrebuiltBugle \
+    Photos \
+    webview
+
+# Strip Gboard, Chrome/Trichrome/Google WebView, Google Calc/Clock/Calendar, Wellbeing, TTS, TalkBack, Switch Access, ASI, PCS, Android Auto & Pixel extras
 PRODUCT_PACKAGES := $(filter-out \
-    Dialer \
-    messaging \
-    AndroidAutoStubPrebuilt \
+    LatinIMEGooglePrebuilt \
+    CalculatorGooglePrebuilt_85006267 \
+    CalendarGooglePrebuilt \
+    PrebuiltDeskClockGoogle_76042511 \
+    Chrome \
+    Chrome-Stub \
+    TrichromeLibrary-Stub \
+    WebViewGoogle-Stub \
+    GoogleWebViewOverlay_GMS \
+    WellbeingPrebuilt \
+    GoogleTTS \
     talkback \
     SwitchAccessPrebuilt_1.17.0.877181440 \
+    DeviceIntelligenceNetworkPrebuiltAstrea \
+    DevicePersonalizationAiAiPrebuiltPixel2025 \
+    AndroidAutoStubPrebuilt \
     DevicePolicyPrebuilt-v10572820 \
     GooglePrintRecommendationService \
     TagGoogle \
+    MarkupGoogle_v2 \
     SoundPickerPrebuilt_33000242 \
     FrameworkPixelSounds \
     SettingsPixelSounds \
-    Chrome \
-    Chrome-Stub \
-    GoogleTTS \
-    Photos \
-    Velvet \
-    WellbeingPrebuilt \
-    DevicePersonalizationAiAiPrebuiltPixel2025 \
-    DeviceIntelligenceNetworkPrebuiltAstrea \
+    WallpaperPickerGoogleRelease \
+    PixelThemesStub2025 \
+    WallpaperAIPrebuilt_10000372 \
+    WallpaperEmojiPrebuilt-foldable-wallpaper \
+    WallpaperEffect \
+    MagicPortraitWallpapers \
+    PixelWallpapers2025 \
+    PixelLiveWallpaperPrebuilt-26000013 \
+    FrameworkOverlayThemePicker \
+    SettingsOverlayThemePicker \
+    SystemUIOverlayThemePicker \
+    PixelWallpaperOverlay \
+    MagicPortraitSymLink \
     GoogleSettingsOverlay,$(PRODUCT_PACKAGES))
 
 PRODUCT_COPY_FILES := $(filter-out \
-    vendor/pixel/gms/common/proprietary/product/app/Chrome/Chrome.apk.gz:$(TARGET_COPY_OUT_PRODUCT)/app/Chrome/Chrome.apk.gz,$(PRODUCT_COPY_FILES))
+    vendor/pixel/gms/common/proprietary/product/app/Chrome/Chrome.apk.gz:$(TARGET_COPY_OUT_PRODUCT)/app/Chrome/Chrome.apk.gz \
+    vendor/pixel/gms/common/proprietary/product/app/TrichromeLibrary/TrichromeLibrary.apk.gz:$(TARGET_COPY_OUT_PRODUCT)/app/TrichromeLibrary/TrichromeLibrary.apk.gz \
+    vendor/pixel/gms/common/proprietary/product/app/WebViewGoogle/WebViewGoogle.apk.gz:$(TARGET_COPY_OUT_PRODUCT)/app/WebViewGoogle/WebViewGoogle.apk.gz,$(PRODUCT_COPY_FILES))
 endif
