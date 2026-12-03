@@ -85,7 +85,7 @@ PRODUCT_PACKAGES += \
     Photos \
     webview
 
-# Strip Gboard, Chrome/Trichrome/Google WebView, Google Calc/Clock/Calendar, Wellbeing, TTS, TalkBack, Switch Access, ASI, PCS, Android Auto & Pixel extras
+# Strip Gboard, Chrome/Trichrome/Google WebView, Google Calc/Clock/Calendar, Wellbeing, TTS, TalkBack, Switch Access, ASI, PCS, Android Auto
 PRODUCT_PACKAGES := $(filter-out \
     LatinIMEGooglePrebuilt \
     CalculatorGooglePrebuilt_85006267 \
@@ -102,15 +102,7 @@ PRODUCT_PACKAGES := $(filter-out \
     SwitchAccessPrebuilt_1.17.0.877181440 \
     DeviceIntelligenceNetworkPrebuiltAstrea \
     DevicePersonalizationAiAiPrebuiltPixel2025 \
-    AndroidAutoStubPrebuilt \
-    DevicePolicyPrebuilt-v10572820 \
-    GooglePrintRecommendationService \
-    TagGoogle \
-    MarkupGoogle_v2 \
-    SoundPickerPrebuilt_33000242 \
-    FrameworkPixelSounds \
-    SettingsPixelSounds \
-    GoogleSettingsOverlay,$(PRODUCT_PACKAGES))
+    AndroidAutoStubPrebuilt,$(PRODUCT_PACKAGES))
 
 PRODUCT_COPY_FILES := $(filter-out \
     vendor/pixel/gms/common/proprietary/product/app/Chrome/Chrome.apk.gz:$(TARGET_COPY_OUT_PRODUCT)/app/Chrome/Chrome.apk.gz \
