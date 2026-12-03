@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2023 The Android Open Source Project
+# Copyright (C) 2023-2026 The Android Open Source Project
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -14,3 +14,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/xiaomi/breeze/infinityx.mk)
 
 PRODUCT_NAME := infinity_breeze
+PRODUCT_DEVICE := breeze
+PRODUCT_BRAND := Redmi
+PRODUCT_MODEL := 2406ERN9CI
+PRODUCT_MANUFACTURER := Xiaomi

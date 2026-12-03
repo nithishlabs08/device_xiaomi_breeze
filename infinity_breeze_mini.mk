@@ -17,3 +17,7 @@ INFINITY_MINIMAL_GAPPS := true
 $(call inherit-product, device/xiaomi/breeze/infinityx.mk)
 
 PRODUCT_NAME := infinity_breeze_mini
+PRODUCT_DEVICE := breeze
+PRODUCT_BRAND := Redmi
+PRODUCT_MODEL := 2406ERN9CI
+PRODUCT_MANUFACTURER := Xiaomi

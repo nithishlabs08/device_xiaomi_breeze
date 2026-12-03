@@ -14,3 +14,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/xiaomi/breeze/halcyon.mk)
 
 PRODUCT_NAME := halcyon_breeze
+PRODUCT_DEVICE := breeze
+PRODUCT_BRAND := Redmi
+PRODUCT_MODEL := 2406ERN9CI
+PRODUCT_MANUFACTURER := Xiaomi
