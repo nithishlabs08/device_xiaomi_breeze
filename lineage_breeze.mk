@@ -10,11 +10,19 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 # Configure full_base_telephony.mk
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
+ifneq ($(wildcard vendor/lineage/config/derpfest.mk),)
+# Inherit DerpFest breeze configuration when building DerpFest
+$(call inherit-product, device/xiaomi/breeze/derpfest.mk)
+else
 # Builder / Maintainer
 BUILD_USERNAME := Wanderer
 
 # Build type: UNOFFICIAL
 LINEAGE_BUILDTYPE := UNOFFICIAL
+
+# Screen resolution
+TARGET_SCREEN_WIDTH := 1080
+TARGET_SCREEN_HEIGHT := 2460
 
 # MindTheGapps build flag (default to false for vanilla LineageOS)
 WITH_GAPPS ?= false
@@ -46,9 +54,8 @@ $(call inherit-product, device/xiaomi/breeze/device.mk)
 # Inherit from the proprietary version
 $(call inherit-product, vendor/xiaomi/breeze/breeze-vendor.mk)
 
-## Device identifier
+## Device identifier (fallback defaults; overridden dynamically by libinit_breeze)
 PRODUCT_DEVICE := breeze
-PRODUCT_NAME := lineage_breeze
 PRODUCT_BRAND := Redmi
 PRODUCT_MODEL := 2406ERN9CI
 PRODUCT_MANUFACTURER := Xiaomi
@@ -66,3 +73,6 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.qs_bt_show_dialog=1 \
     persist.sys.qs_data_show_dialog=1
+endif
+
+PRODUCT_NAME := lineage_breeze
