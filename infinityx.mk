@@ -67,10 +67,8 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 # GMS
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
-# Device Specs & Quick Settings (LineageOS QS Defaults)
+# Quick Settings (LineageOS QS Defaults; ro.infinity.* set by vendor/infinity/config/version.mk)
 PRODUCT_PRODUCT_PROPERTIES += \
-    ro.infinity.maintainer=Wanderer \
-    ro.infinity.device=breeze \
     persist.sys.infinity_revamped_qs=0 \
     persist.sys.qs_bt_show_dialog=0 \
     persist.sys.qs_data_show_dialog=0
