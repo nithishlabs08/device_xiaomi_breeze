@@ -19,12 +19,11 @@ TARGET_BOOT_ANIMATION_RES := 1080
 
 # GApps build flag (can be overridden by environment)
 WITH_GAPPS ?= true
-INFINITY_MINIMAL ?= false
+INFINITY_MINIMAL_GAPPS ?= false
 
-ifeq ($(INFINITY_MINIMAL),true)
-# Minimal / Core-GApps profile: bundle lightweight AOSP replacements
+ifeq ($(INFINITY_MINIMAL_GAPPS),true)
+# Minimal / Core GApps profile: bundle AOSP/Lineage replacements for stripped Google apps
 PRODUCT_PACKAGES += \
-    Aperture \
     DeskClock \
     ExactCalculator \
     LatinIME \
@@ -33,19 +32,15 @@ PRODUCT_PACKAGES += \
     ThemePicker \
     WallpaperPicker2 \
     Jelly \
-    Gallery2 \
-    UpdaterOverlayBreeze \
-    AppLocker
+    Gallery2
+endif
 
-$(call inherit-product, vendor/infinity/config/common_mini_phone.mk)
-else
 PRODUCT_PACKAGES += \
     UpdaterOverlayBreeze \
     AppLocker
 
+# Inherit common Infinity-X configurations
 $(call inherit-product, vendor/infinity/config/common_full_phone.mk)
-endif
-
 $(call inherit-product, vendor/infinity/config/BoardConfigReservedSize.mk)
 
 # Inherit device configurations
@@ -77,8 +72,8 @@ PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.qs_bt_show_dialog=0 \
     persist.sys.qs_data_show_dialog=0
 
-ifeq ($(INFINITY_MINIMAL),true)
-# Strip heavy GMS, accessibility, enterprise, auto, sounds, and duplicate apps
+ifeq ($(INFINITY_MINIMAL_GAPPS),true)
+# Strip heavy Google/Pixel GApps bloat while keeping core GMS (Play Services / Play Store / SetupWizard)
 PRODUCT_PACKAGES := $(filter-out \
     Dialer \
     messaging \
