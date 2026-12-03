@@ -19,7 +19,6 @@ TARGET_BOOT_ANIMATION_RES := 1080
 
 # GApps build flag (can be overridden by environment)
 WITH_GAPPS ?= true
-TARGET_CORE_GAPPS := true
 
 # Ensure AOSP replacement packages are bundled for Core GApps profile
 PRODUCT_PACKAGES += \
