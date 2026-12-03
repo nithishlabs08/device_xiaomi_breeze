@@ -19,9 +19,12 @@ TARGET_BOOT_ANIMATION_RES := 1080
 
 # GApps build flag (can be overridden by environment)
 WITH_GAPPS ?= true
+INFINITY_MINIMAL ?= false
 
-# Ensure AOSP replacement packages are bundled for Core GApps profile
+ifeq ($(INFINITY_MINIMAL),true)
+# Minimal / Core-GApps profile: bundle lightweight AOSP replacements
 PRODUCT_PACKAGES += \
+    Aperture \
     DeskClock \
     ExactCalculator \
     LatinIME \
@@ -34,8 +37,15 @@ PRODUCT_PACKAGES += \
     UpdaterOverlayBreeze \
     AppLocker
 
-# Inherit common Infinity-X configurations
+$(call inherit-product, vendor/infinity/config/common_mini_phone.mk)
+else
+PRODUCT_PACKAGES += \
+    UpdaterOverlayBreeze \
+    AppLocker
+
 $(call inherit-product, vendor/infinity/config/common_full_phone.mk)
+endif
+
 $(call inherit-product, vendor/infinity/config/BoardConfigReservedSize.mk)
 
 # Inherit device configurations
@@ -67,7 +77,8 @@ PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.qs_bt_show_dialog=0 \
     persist.sys.qs_data_show_dialog=0
 
-# Strip unwanted accessibility, enterprise, auto, sounds, speech, browser, and duplicate AOSP apps
+ifeq ($(INFINITY_MINIMAL),true)
+# Strip heavy GMS, accessibility, enterprise, auto, sounds, and duplicate apps
 PRODUCT_PACKAGES := $(filter-out \
     Dialer \
     messaging \
@@ -92,3 +103,4 @@ PRODUCT_PACKAGES := $(filter-out \
 
 PRODUCT_COPY_FILES := $(filter-out \
     vendor/pixel/gms/common/proprietary/product/app/Chrome/Chrome.apk.gz:$(TARGET_COPY_OUT_PRODUCT)/app/Chrome/Chrome.apk.gz,$(PRODUCT_COPY_FILES))
+endif
