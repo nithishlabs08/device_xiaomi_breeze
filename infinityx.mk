@@ -19,14 +19,12 @@ TARGET_BOOT_ANIMATION_RES := 1080
 TARGET_HAS_UDFPS := false
 
 # GApps variant flags:
-#   1. Full GApps (default):  WITH_GAPPS=true,  INFINITY_MINIMAL_GAPPS=false
-#   2. Core/Minimal GApps:    WITH_GAPPS=true,  INFINITY_MINIMAL_GAPPS=true
-#   3. Vanilla (no GApps):    WITH_GAPPS=false
+#   1. Full GApps (default):  WITH_GAPPS=true
+#   2. Vanilla (no GApps):    WITH_GAPPS=false
 WITH_GAPPS ?= true
-INFINITY_MINIMAL_GAPPS ?= false
 
-# Include AOSP/Lineage replacements on Vanilla and Minimal-GApps builds
-ifneq ($(filter false,$(WITH_GAPPS))$(filter true,$(INFINITY_MINIMAL_GAPPS)),)
+# Include AOSP/Lineage replacements on Vanilla builds
+ifneq ($(WITH_GAPPS),true)
 PRODUCT_PACKAGES += \
     DeskClock \
     ExactCalculator \
@@ -72,37 +70,3 @@ PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.infinity_revamped_qs=0 \
     persist.sys.qs_bt_show_dialog=0 \
     persist.sys.qs_data_show_dialog=0
-
-ifeq ($(WITH_GAPPS)-$(INFINITY_MINIMAL_GAPPS),true-true)
-# Keep Core GMS + Communication (Phone/Messages/Contacts) + Google Photos + Velvet + AOSP fallbacks
-PRODUCT_PACKAGES += \
-    GoogleDialer \
-    com.google.android.dialer.support \
-    PrebuiltBugle \
-    Photos \
-    webview
-
-# Strip Gboard, Chrome/Trichrome/Google WebView, Google Calc/Clock/Calendar, Wellbeing, TTS, TalkBack, Switch Access, ASI, PCS, Android Auto
-PRODUCT_PACKAGES := $(filter-out \
-    LatinIMEGooglePrebuilt \
-    CalculatorGooglePrebuilt_85006267 \
-    CalendarGooglePrebuilt \
-    PrebuiltDeskClockGoogle_76042511 \
-    Chrome \
-    Chrome-Stub \
-    TrichromeLibrary-Stub \
-    WebViewGoogle-Stub \
-    GoogleWebViewOverlay_GMS \
-    WellbeingPrebuilt \
-    GoogleTTS \
-    talkback \
-    SwitchAccessPrebuilt_1.17.0.877181440 \
-    DeviceIntelligenceNetworkPrebuiltAstrea \
-    DevicePersonalizationAiAiPrebuiltPixel2025 \
-    AndroidAutoStubPrebuilt,$(PRODUCT_PACKAGES))
-
-PRODUCT_COPY_FILES := $(filter-out \
-    vendor/pixel/gms/common/proprietary/product/app/Chrome/Chrome.apk.gz:$(TARGET_COPY_OUT_PRODUCT)/app/Chrome/Chrome.apk.gz \
-    vendor/pixel/gms/common/proprietary/product/app/TrichromeLibrary/TrichromeLibrary.apk.gz:$(TARGET_COPY_OUT_PRODUCT)/app/TrichromeLibrary/TrichromeLibrary.apk.gz \
-    vendor/pixel/gms/common/proprietary/product/app/WebViewGoogle/WebViewGoogle.apk.gz:$(TARGET_COPY_OUT_PRODUCT)/app/WebViewGoogle/WebViewGoogle.apk.gz,$(PRODUCT_COPY_FILES))
-endif
