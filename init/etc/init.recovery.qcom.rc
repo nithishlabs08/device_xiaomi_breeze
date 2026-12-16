@@ -27,6 +27,7 @@
 
 on init
     write /sys/class/backlight/panel0-backlight/brightness 200
+    write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
     setprop sys.usb.configfs 1
 
 on property:ro.boot.usbcontroller=*

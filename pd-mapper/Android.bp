@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_binary {
+    name: "pd-mapper",
+    vendor: true,
+    srcs: ["pd-mapper.cpp"],
+    shared_libs: [
+        "libbase",
+        "libjsoncpp",
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+    init_rc: [],
+}

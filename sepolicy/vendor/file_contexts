@@ -36,6 +36,9 @@
 # SSG
 /vendor/bin/ssgqmigd64 u:object_r:vendor_ssgqmigd_exec:s0
 
+# Persist
+/mnt/vendor/persist/camera(/.*)? u:object_r:camera_persist_file:s0
+
 # Sensors
 /(vendor|system/vendor)/bin/hw/android\.hardware\.sensors-service\.xiaomi-multihal u:object_r:hal_sensors_default_exec:s0
 

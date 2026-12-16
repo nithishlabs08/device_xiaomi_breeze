@@ -18,6 +18,7 @@ vendor.fps_hal. u:object_r:vendor_fp_prop:s0
 vendor.panel.display. u:object_r:vendor_fp_prop:s0
 persist.vendor.goodix. u:object_r:vendor_fp_prop:s0
 persist.vendor.fpc. u:object_r:vendor_fp_prop:s0
+vendor.silead.fp. u:object_r:vendor_fp_prop:s0
 
 # Panel
 vendor.panel. u:object_r:vendor_panel_info_prop:s0
