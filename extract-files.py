@@ -128,6 +128,9 @@ blob_fixups: blob_fixups_user_type = {
             '44 50 55 38 33 30 2e 78 6d 6c', # DPU830.xml
             '44 50 55 38 5f 5f 2e 78 6d 6c', # DPU8__.xml
         ),
+    'vendor/lib64/camx.provider-impl.so': blob_fixup()
+        # CameraProvider::getConcurrentCameraIds() fails when the HAL has no concurrent combinations
+        .sig_replace('b7 43 5d b8 96 00 80 52 80 3e 00 35', 'b7 43 5d b8 16 00 80 52'),
     'vendor/lib64/hw/camera.qcom.so': blob_fixup()
         .add_needed('libcamximageformatutils_shim.so'),
     'vendor/lib64/libgoodixhwfingerprint.so': blob_fixup()
