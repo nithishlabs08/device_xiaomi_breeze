@@ -519,3 +519,6 @@ subsystem mem_buf_vm
 # Battery
 /sys/class/qcom-battery                                 input_suspend                   0660    system  system
 
+# IR
+/dev/lirc*                                              0660    system  system
+

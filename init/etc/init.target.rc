@@ -109,8 +109,8 @@ on boot
     chown system system /sys/class/thermal/thermal_message/balance_mode
 
     # IR
-    chown system system /dev/ir_spi
-    chmod 0666 /dev/ir_spi
+    chown system system /dev/lirc0
+    chmod 0660 /dev/lirc0
     
     #For TP
     chown system system /sys/class/touch/touch_dev/palm_sensor
@@ -136,6 +136,22 @@ on property:vendor.display.lcd_density=640
 
 on property:sys.boot_completed=1
     write /sys/class/thermal/thermal_message/sconfig 500
+    chown system system /sys/class/touch/touch_dev/palm_sensor
+    chown system system /proc/touchscreen/proximity_switch
+    chown system system /proc/touchscreen/store_data_proximity
+    chmod 0664 /sys/class/touch/touch_dev/palm_sensor
+    chmod 0664 /proc/touchscreen/proximity_switch
+    chmod 0664 /proc/touchscreen/store_data_proximity
+
+on property:vendor.all.modules.ready=1
+    chown system system /dev/lirc0
+    chmod 0660 /dev/lirc0
+    chown system system /sys/class/touch/touch_dev/palm_sensor
+    chown system system /proc/touchscreen/proximity_switch
+    chown system system /proc/touchscreen/store_data_proximity
+    chmod 0664 /sys/class/touch/touch_dev/palm_sensor
+    chmod 0664 /proc/touchscreen/proximity_switch
+    chmod 0664 /proc/touchscreen/store_data_proximity
 
 on property:vendor.audio.usb_cctoggle=1
     write /sys/class/audio/audio_status 1

@@ -11,6 +11,7 @@ genfscon sysfs /devices/platform/soc/soc:silead_fp                              
 genfscon sysfs /devices/virtual/touch/touch_dev/palm_sensor  u:object_r:vendor_sysfs_palm:s0
 
 # Proximity
+genfscon proc /touchscreen                             u:object_r:proc_proximity_ts:s0
 genfscon proc /touchscreen/proximity_switch            u:object_r:proc_proximity_ts:s0
 genfscon proc /touchscreen/store_data_proximity        u:object_r:proc_proximity_ts:s0
 
