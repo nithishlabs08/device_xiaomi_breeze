@@ -34,17 +34,23 @@ This document records the fixes applied across `device_xiaomi_breeze`, `android_
 ## 2. `nithishlabs08/android_kernel_xiaomi_sm4450-devicetrees` (`lineage-24.0`)
 
 ### `n19` Panel Backlight DTSI (`qcom/display/display/dsi_panel_n19_*.dtsi`)
-- Removed `qcom,mdss-dsi-bl-inverted-dbv;` and set `qcom,mdss-dsi-bl-min-level = <0x04>;` and `qcom,mdss-dsi-bl-max-level = <2047>;` across all five `n19` panel DTSI files (fixes `256`/`512`/`1024` DBV wrap-to-zero drops).
-- **Reference**: [`Niyush-04/device_xiaomi_breeze-kernel`](https://github.com/Niyush-04/device_xiaomi_breeze-kernel) (`lineage-23.2`, `dtbs/dtbo.img`) and `flame4blame` 12-bit DBV mode.
+- Removed `qcom,mdss-dsi-bl-inverted-dbv;` and set `qcom,mdss-dsi-bl-min-level = <0x04>;` and `qcom,mdss-dsi-bl-max-level = <255>;` across all five `n19` panel DTSI files (keeps `qcom,mdss-brightness-max-level = <2047>;`, so `sde_connector` linearly scales `0..2047` into `0..255` without `256`/`512`/`1024` DBV wrap-to-zero drops).
+- **Reference**: [`Niyush-04/device_xiaomi_breeze-kernel`](https://github.com/Niyush-04/device_xiaomi_breeze-kernel) (`lineage-23.2`, `dtbs/dtbo.img`).
 
 ### Continuous Splash (`qcom/display/display/ravelin-sde-display-breeze-common.dtsi`)
 - Removed `/delete-node/ &splash_memory;` and duplicate `breeze_splash_memory` so `splash_memory` (`cont_splash_region`) from `ravelin-sde-display.dtsi` is active.
 
 ---
 
-## 3. `nithishlabs08/android_kernel_xiaomi_sm4450-modules` (`lineage-24.0`)
+## 3. `nithishlabs08/android_kernel_xiaomi_sm4450` (`lineage-24.0`)
 
-### 12-bit DBV Backlight Packing (`qcom/opensource/display-drivers/msm/dsi/dsi_panel.c`)
-- Added 12-bit DBV packing in `dsi_panel_update_backlight()` when `bl_inverted_dbv` is false:
-  `param1 = DBV[11:4]`, `param2 = DBV[3:0]`.
-- **Reference**: [`flame4blame/android_kernel_xiaomi_sm4450-modules`](https://github.com/flame4blame/android_kernel_xiaomi_sm4450-modules) (`lineage-23.2-6.6`, `dsi_panel.c`).
+### IR Blaster SPI Driver (`drivers/media/rc/ir-spi.c`)
+- Increased `IR_SPI_MAX_BUFSIZE` from `4096` to `32768` so long ConsumerIR patterns fit within a single LIRC write.
+- Replaced `DIV_ROUND_CLOSEST(buffer[i] * idata->freq, 1000000)` with `DIV_ROUND_CLOSEST_ULL((u64)buffer[i] * idata->freq, 1000000)` to prevent 32-bit multiplication overflow (`EINVAL` on `ConsumerIr`).
+
+---
+
+## 4. `nithishlabs08/android_kernel_xiaomi_sm4450-modules` (`lineage-24.0`)
+
+### Revert 12-bit DBV Packing (`qcom/opensource/display-drivers/msm/dsi/dsi_panel.c`)
+- Reverted the experimental 12-bit DBV packing in `dsi_panel_update_backlight()` back to upstream (`bl_inverted_dbv` check only), matching `qcom,mdss-dsi-bl-max-level = <255>;` in the `n19` panel DTSI files.
