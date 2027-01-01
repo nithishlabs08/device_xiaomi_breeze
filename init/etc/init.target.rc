@@ -39,6 +39,9 @@ on init
     chmod 0660 /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
     start logd
 
+on property:ro.boot.hwc=CN
+    mount none /vendor/etc/acdbdata/ravelin_qrd_cust_cn /vendor/etc/acdbdata/ravelin_qrd bind
+
 on early-fs
     start vold
 
